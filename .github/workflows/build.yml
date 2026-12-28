@@ -62,6 +62,13 @@ jobs:
           test -d src/main/java
           test -d src/main/resources
 
+      - name: Redesign armor models and textures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          python3 scripts/redesign_assets.py
+
       - name: Install Gradle 8.8
         shell: bash
         run: |
