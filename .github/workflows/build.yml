@@ -46,6 +46,10 @@ jobs:
             fi
           fi
 
+          # GeckoLib's 1.20.1 API keeps AnimatableInstanceCache under core.animatable.
+          ITEM_SOURCE="src/main/java/com/nikionplay/farthorror/armor/HorrorArmorItem.java"
+          sed -i 's/software\\.bernie\\.geckolib\\.animatable\\.instance/software.bernie.geckolib.core.animatable.instance/g' "$ITEM_SOURCE"
+
           test -f build.gradle
           test -d src/main/java
           test -d src/main/resources
