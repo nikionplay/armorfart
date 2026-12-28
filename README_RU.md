@@ -6,26 +6,27 @@
 - Облачение Сталкера
 - Ритуальные доспехи
 
+## Версия 0.2.0
+
+- Пересобраны модели под стандартные кости GeckoLib GeoArmorRenderer.
+- Декоративные детали объединены с костями головы, корпуса, рук и ног — без отдельных дочерних костей, которые могли смещаться относительно игрока.
+- Переработаны три атласа брони 128×128: более чистые материалы, контрастные панели и аккуратные цветовые акценты.
+- Убраны idle-анимации отдельных декоративных костей, чтобы они не сдвигали геометрию брони.
+
 ## Требования
 
 - Minecraft 1.20.1
 - Minecraft Forge 47.4.0 или совместимый Forge 47.x
-- GeckoLib 4.8.6
-
-## Скачать JAR
-
-Последняя успешная сборка: [GitHub Actions — Build Forge mod](https://github.com/nikionplay/armorfart/actions/runs/52319269647)
-
-Открой run → **Artifacts** → `farthorror-armor-forge-1.20.1`. Внутри ZIP лежит `farthorror-armor-0.1.0.jar`.
+- GeckoLib 4.8.6 или выше
 
 ## Установка
 
-1. Установи Forge 1.20.1 и GeckoLib 4.8.6.
-2. Скопируй `farthorror-armor-0.1.0.jar` в папку `.minecraft/mods`.
+1. Установи Forge 1.20.1 и GeckoLib 4.8.6 или выше.
+2. Скопируй JAR в папку `.minecraft/mods`.
 3. Запусти профиль Forge 1.20.1.
 
 ## Сборка из исходников
 
-При push в `main` GitHub Actions автоматически распаковывает source bundle и выполняет `gradle clean build` на Java 17 и Gradle 8.8. Готовый JAR загружается как artifact с именем `farthorror-armor-forge-1.20.1`.
+При push в `main` GitHub Actions распаковывает source bundle и запускает скрипт `scripts/redesign_assets.py`, затем выполняет `gradle clean build` на Java 17 и Gradle 8.8. Готовый JAR загружается как artifact `farthorror-armor-forge-1.20.1`.
 
-> Сборка компилируется успешно. Игровая проверка рендера и способностей в запущенном клиенте Minecraft ещё не проведена.
+> Компиляция и целостность JAR проверяются автоматически. Отрисовку в запущенном клиенте Minecraft необходимо дополнительно проверить в игре.
