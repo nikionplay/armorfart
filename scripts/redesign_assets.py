@@ -50,7 +50,7 @@ def make_set(name, palette, extras):
     elif name == "stalker":
         head += [
             ((-4.45, 28.6, -1.0), (1.0, 3.0, 4.2), (98, 0), "dark"),
-            ((3.45, 28.6, -1.0), (1.0, 3.0, 4.2), (108, 0), "dark"),
+            ((3.45, 28.6, -1.0), (1.0, 3.0, 4.2), (109, 0), "dark"),
         ]
     else:
         head += [
@@ -188,4 +188,11 @@ for path in GEO.glob("*.geo.json"):
     actual = {b["name"] for b in data["minecraft:geometry"][0]["bones"]}
     if actual != expected:
         raise SystemExit(f"{path}: unexpected bone map: {sorted(actual)}")
+from pathlib import Path
+mods = Path("src/main/resources/META-INF/mods.toml")
+if mods.exists():
+    content = mods.read_text(encoding="utf-8")
+    content = content.replace('version="0.1.0"', 'version="0.2.0"', 1)
+    mods.write_text(content, encoding="utf-8")
+
 print("Redesigned 3 armor sets: fitted vanilla armor bones, merged decorations, clean 128x128 atlases.")
