@@ -46,9 +46,17 @@ jobs:
             fi
           fi
 
-          # GeckoLib's 1.20.1 API keeps AnimatableInstanceCache under core.animatable.
-          ITEM_SOURCE="src/main/java/com/nikionplay/farthorror/armor/HorrorArmorItem.java"
-          sed -i 's/software\\.bernie\\.geckolib\\.animatable\\.instance/software.bernie.geckolib.core.animatable.instance/g' "$ITEM_SOURCE"
+          # GeckoLib 4 for Minecraft 1.20.1 uses the core.animatable package.
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path("src/main/java/com/nikionplay/farthorror/armor/HorrorArmorItem.java")
+          code = source.read_text(encoding="utf-8")
+          code = code.replace(
+              "software.bernie.geckolib.animatable.instance",
+              "software.bernie.geckolib.core.animatable.instance",
+          )
+          source.write_text(code, encoding="utf-8")
+          PY
 
           test -f build.gradle
           test -d src/main/java
