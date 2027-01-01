@@ -70,8 +70,8 @@ jobs:
           cat _detail_armor_generator_*.b64 | base64 --decode > "$RUNNER_TEMP/detail_armor.py.xz"
           python3 - <<'PY'
           from pathlib import Path
-          import lzma
-          source = Path("$RUNNER_TEMP/detail_armor.py.xz")
+          import lzma, os
+          source = Path(os.environ["RUNNER_TEMP"]) / "detail_armor.py.xz"
           Path("scripts/detailed_armor.py").write_bytes(lzma.decompress(source.read_bytes()))
           PY
           python3 scripts/detailed_armor.py
